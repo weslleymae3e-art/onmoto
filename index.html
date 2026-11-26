@@ -1,0 +1,1028 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ON Moto Parts | Peças, Acessórios e Oficina Especializada</title>
+    <meta name="description" content="ON Moto Parts - Oficina especializada, alinhamento de pneus, revisão geral, peças e acessórios para sua moto. Atendimento de Seg a Sex das 08h às 18h.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Montserrat (Títulos) & Inter (Textos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Configuração Customizada Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0B0E14',
+                            surface: '#131822',
+                            card: '#1A202C',
+                            yellow: '#F5B800',
+                            yellowHover: '#D9A300',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos de suporte e detalhes visuais */
+        body {
+            background-color: #0B0E14;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+        .hero-pattern {
+            background-image: radial-gradient(circle at 80% 20%, rgba(245, 184, 0, 0.12) 0%, transparent 45%),
+                              radial-gradient(circle at 10% 80%, rgba(245, 184, 0, 0.06) 0%, transparent 40%),
+                              linear-gradient(to bottom, rgba(11, 14, 20, 0.85), #0B0E14);
+        }
+        .gold-glow {
+            box-shadow: 0 0 25px rgba(245, 184, 0, 0.25);
+        }
+        /* Animação sutil para o botão flutuante */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            70% { transform: scale(1.25); opacity: 0; }
+            100% { transform: scale(1.25); opacity: 0; }
+        }
+        .whatsapp-pulse::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: #25D366;
+            z-index: -1;
+            animation: pulse-ring 2s infinite;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-yellow selection:text-brand-dark">
+
+    <!-- =====================================================================
+         1. HEADER / NAVEGAÇÃO FIXA
+    ====================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-brand-dark/95 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logotipo Oficial Estilizado (Círculo Dourado inspirado na fachada) -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-12 h-12 rounded-full bg-brand-yellow border-2 border-white/20 flex flex-col items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                        <span class="font-display font-black text-brand-dark text-sm leading-none tracking-tighter">ON</span>
+                        <span class="font-display font-extrabold text-brand-dark text-[7px] leading-none tracking-wider mt-0.5">MOTO</span>
+                        <span class="font-display font-extrabold text-brand-dark text-[7px] leading-none tracking-wider">PARTS</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-black text-xl tracking-tight text-white leading-none">
+                            ON <span class="text-brand-yellow">MOTO PARTS</span>
+                        </span>
+                        <span class="text-[11px] text-gray-400 font-medium tracking-widest uppercase mt-1">Oficina & Peças</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#inicio" class="text-sm font-medium text-gray-300 hover:text-brand-yellow transition-colors">Início</a>
+                    <a href="#servicos" class="text-sm font-medium text-gray-300 hover:text-brand-yellow transition-colors">Serviços</a>
+                    <a href="#catalogo" class="text-sm font-medium text-gray-300 hover:text-brand-yellow transition-colors">Peças & Acessórios</a>
+                    <a href="#sobre" class="text-sm font-medium text-gray-300 hover:text-brand-yellow transition-colors">Diferenciais</a>
+                    <a href="#contato" class="text-sm font-medium text-gray-300 hover:text-brand-yellow transition-colors">Contato</a>
+                </nav>
+
+                <!-- Ações Desktop -->
+                <div class="hidden md:flex items-center gap-4">
+                    <!-- Status Dinâmico Compacto -->
+                    <div id="header-status-badge" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium">
+                        <span class="w-2 h-2 rounded-full bg-gray-400 animate-pulse"></span>
+                        <span class="text-gray-300">Verificando...</span>
+                    </div>
+
+                    <a href="https://wa.me/551126407396?text=Ol%C3%A1%2C%20ON%20Moto%20Parts!%20Gostaria%20de%20agendar%20um%20atendimento." 
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-brand-yellow hover:bg-brand-yellowHover text-brand-dark font-display font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-xl transition-all shadow-md hover:shadow-brand-yellow/20 active:scale-95">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Agendar no WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Abrir Menu" class="lg:hidden p-2.5 rounded-xl bg-white/5 text-white hover:bg-white/10 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-brand-surface border-b border-white/10 px-4 pt-2 pb-6 space-y-3">
+            <div id="mobile-status-badge" class="flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-brand-dark border border-white/10 text-xs font-medium mb-2">
+                <!-- Preenchido via JS -->
+            </div>
+            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-white/5 hover:text-brand-yellow">Início</a>
+            <a href="#servicos" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-white/5 hover:text-brand-yellow">Serviços Especializados</a>
+            <a href="#catalogo" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-white/5 hover:text-brand-yellow">Peças & Acessórios</a>
+            <a href="#sobre" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-white/5 hover:text-brand-yellow">Diferenciais</a>
+            <a href="#contato" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-white/5 hover:text-brand-yellow">Contato e Horários</a>
+            <div class="pt-2">
+                <a href="https://wa.me/551126407396?text=Ol%C3%A1%2C%20ON%20Moto%20Parts!%20Gostaria%20de%20um%20or%C3%A7amento." 
+                   target="_blank" rel="noopener noreferrer"
+                   class="w-full flex items-center justify-center gap-2 bg-brand-yellow text-brand-dark font-display font-bold text-sm uppercase tracking-wider py-3.5 rounded-xl shadow-lg">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Chamar no WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. HERO SECTION
+    ====================================================================== -->
+    <section id="inicio" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 hero-pattern border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Coluna de Texto Principal -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <!-- Badge de Horário e Status em Tempo Real -->
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5 bg-brand-surface border border-white/10 px-4 py-2 rounded-full">
+                        <span id="hero-status-dot" class="w-2.5 h-2.5 rounded-full bg-brand-yellow"></span>
+                        <span id="hero-status-text" class="text-xs font-bold uppercase tracking-wider text-brand-yellow">Aberto Agora</span>
+                        <span class="text-white/20">|</span>
+                        <span class="text-xs text-gray-300 font-medium">
+                            <i class="fa-regular fa-clock text-brand-yellow mr-1"></i> Seg a Sex: 08:00 às 18:00
+                        </span>
+                    </div>
+
+                    <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-white uppercase leading-[1.1] tracking-tight">
+                        Sua moto pronta para <span class="text-brand-yellow">rodar no limite</span> com segurança.
+                    </h1>
+
+                    <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Na <strong class="text-white">ON Moto Parts</strong> você encontra oficina especializada em alinhamento de pneus, revisão preventiva, mecânica de precisão e as melhores peças e acessórios do mercado com agilidade e transparência.
+                    </p>
+
+                    <!-- Botões CTA -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="https://wa.me/551126407396?text=Ol%C3%A1%2C%20ON%20Moto%20Parts!%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20um%20especialista." 
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-brand-yellow hover:bg-brand-yellowHover text-brand-dark font-display font-extrabold text-sm uppercase tracking-wider px-8 py-4 rounded-xl transition-all gold-glow hover:-translate-y-0.5">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Falar no WhatsApp</span>
+                        </a>
+                        <a href="#servicos" 
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white border border-white/15 font-display font-bold text-sm uppercase tracking-wider px-8 py-4 rounded-xl transition-all">
+                            <span>Nossos Serviços</span>
+                            <i class="fa-solid fa-arrow-down text-brand-yellow"></i>
+                        </a>
+                    </div>
+
+                    <!-- Informações Rápidas de Contato -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-gray-400">
+                        <a href="tel:+551126407396" class="flex items-center gap-2 hover:text-white transition-colors">
+                            <div class="w-8 h-8 rounded-lg bg-brand-yellow/10 flex items-center justify-center text-brand-yellow">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <span class="font-semibold text-gray-200">(11) 2640-7396</span>
+                        </a>
+                        <a href="https://instagram.com/onmotoparts" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-white transition-colors">
+                            <div class="w-8 h-8 rounded-lg bg-brand-yellow/10 flex items-center justify-center text-brand-yellow">
+                                <i class="fa-brands fa-instagram"></i>
+                            </div>
+                            <span class="font-semibold text-gray-200">@onmotoparts</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coluna Visual / Emblema da Loja (Inspirado na Fachada) -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-brand-surface border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl overflow-hidden">
+                        <!-- Faixa superior estilo fachada branca e preta -->
+                        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-white via-brand-yellow to-white"></div>
+                        
+                        <div class="flex flex-col items-center text-center space-y-6">
+                            <!-- Emblema Circular Dourado Gigante (Idêntico ao conceito da fachada) -->
+                            <div class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-brand-yellow border-4 border-brand-dark ring-4 ring-brand-yellow/40 flex flex-col items-center justify-center shadow-2xl">
+                                <i class="fa-solid fa-motorcycle text-brand-dark/20 text-6xl absolute"></i>
+                                <span class="relative font-display font-black text-brand-dark text-4xl sm:text-5xl leading-none tracking-tighter">ON</span>
+                                <span class="relative font-display font-extrabold text-brand-dark text-sm sm:text-base tracking-widest mt-1">MOTO</span>
+                                <span class="relative font-display font-extrabold text-brand-dark text-sm sm:text-base tracking-widest leading-none">PARTS</span>
+                            </div>
+
+                            <div class="space-y-2">
+                                <span class="inline-block px-3 py-1 rounded-full bg-brand-yellow/15 text-brand-yellow font-bold text-xs uppercase tracking-wider">
+                                    Especialistas em Duas Rodas
+                                </span>
+                                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-white">
+                                    Oficina Completa & Loja de Peças
+                                </h2>
+                                <p class="text-gray-400 text-sm">
+                                    Estrutura preparada para atendimento rápido de motos urbanas, delivery e alta cilindrada.
+                                </p>
+                            </div>
+
+                            <!-- Destaques em Grid -->
+                            <div class="w-full grid grid-cols-2 gap-3 pt-2">
+                                <div class="bg-brand-dark/80 border border-white/5 rounded-2xl p-3.5 text-left">
+                                    <i class="fa-solid fa-dharmachakra text-brand-yellow text-lg mb-1"></i>
+                                    <div class="font-display font-bold text-white text-sm">Alinhamento</div>
+                                    <div class="text-xs text-gray-400">Pneus e rodas de precisão</div>
+                                </div>
+                                <div class="bg-brand-dark/80 border border-white/5 rounded-2xl p-3.5 text-left">
+                                    <i class="fa-solid fa-bolt text-brand-yellow text-lg mb-1"></i>
+                                    <div class="font-display font-bold text-white text-sm">Agilidade</div>
+                                    <div class="text-xs text-gray-400">Troca rápida sem enrolação</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. SERVIÇOS ESPECIALIZADOS
+    ====================================================================== -->
+    <section id="servicos" class="py-20 lg:py-28 bg-brand-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Cabeçalho da Seção -->
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-brand-yellow font-display font-bold text-xs uppercase tracking-[0.2em]">Oficina Especializada</span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white uppercase">
+                    Nossos <span class="text-brand-yellow">Serviços</span>
+                </h2>
+                <p class="text-gray-400 text-base">
+                    Equipamentos modernos e mecânicos experientes para manter sua moto sempre segura, econômica e com desempenho máximo.
+                </p>
+            </div>
+
+            <!-- Grid de Cards de Serviços -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                
+                <!-- Card 1: Destaque Alinhamento de Pneus -->
+                <div class="group relative bg-brand-surface border-2 border-brand-yellow/60 rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-xl">
+                    <div class="absolute -top-3.5 right-6 bg-brand-yellow text-brand-dark font-display font-extrabold text-[10px] uppercase tracking-wider px-3 py-1 rounded-full">
+                        Destaque da Oficina
+                    </div>
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-yellow text-brand-dark flex items-center justify-center text-2xl mb-6 shadow-lg">
+                            <i class="fa-solid fa-dharmachakra"></i>
+                        </div>
+                        <h3 class="font-display font-extrabold text-xl text-white mb-3 group-hover:text-brand-yellow transition-colors">
+                            Alinhamento de Pneus e Rodas
+                        </h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Alinhamento técnico, balanceamento, montagem de pneus sem câmara ou com câmara e desempeno para máxima estabilidade nas curvas e frenagens.
+                        </p>
+                    </div>
+                    <button onclick="selecionarServico('Alinhamento de Pneus e Rodas')" 
+                            class="w-full inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-brand-yellowHover text-brand-dark font-display font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl transition-all">
+                        <span>Solicitar Orçamento</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Card 2: Troca de Óleo e Filtros -->
+                <div class="group bg-brand-surface border border-white/10 hover:border-brand-yellow/50 rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-yellow/10 text-brand-yellow group-hover:bg-brand-yellow group-hover:text-brand-dark flex items-center justify-center text-2xl mb-6 transition-colors">
+                            <i class="fa-solid fa-oil-can"></i>
+                        </div>
+                        <h3 class="font-display font-extrabold text-xl text-white mb-3 group-hover:text-brand-yellow transition-colors">
+                            Troca de Óleo e Filtros
+                        </h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Lubrificantes minerais, semissintéticos e 100% sintéticos das melhores marcas, acompanhados de filtros de óleo e ar originais ou homologados.
+                        </p>
+                    </div>
+                    <button onclick="selecionarServico('Troca de Óleo e Filtros')" 
+                            class="w-full inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-brand-yellow text-white hover:text-brand-dark border border-white/10 hover:border-brand-yellow font-display font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl transition-all">
+                        <span>Solicitar Orçamento</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Card 3: Revisão Geral e Preventiva -->
+                <div class="group bg-brand-surface border border-white/10 hover:border-brand-yellow/50 rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-yellow/10 text-brand-yellow group-hover:bg-brand-yellow group-hover:text-brand-dark flex items-center justify-center text-2xl mb-6 transition-colors">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <h3 class="font-display font-extrabold text-xl text-white mb-3 group-hover:text-brand-yellow transition-colors">
+                            Revisão Geral e Preventiva
+                        </h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Check-up completo de mais de 30 itens: lubrificação de cabos, caixa de direção, regulagem de válvulas, limpeza e aperto geral.
+                        </p>
+                    </div>
+                    <button onclick="selecionarServico('Revisão Geral e Preventiva')" 
+                            class="w-full inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-brand-yellow text-white hover:text-brand-dark border border-white/10 hover:border-brand-yellow font-display font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl transition-all">
+                        <span>Solicitar Orçamento</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Card 4: Freios, Relação e Suspensão -->
+                <div class="group bg-brand-surface border border-white/10 hover:border-brand-yellow/50 rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-yellow/10 text-brand-yellow group-hover:bg-brand-yellow group-hover:text-brand-dark flex items-center justify-center text-2xl mb-6 transition-colors">
+                            <i class="fa-solid fa-gears"></i>
+                        </div>
+                        <h3 class="font-display font-extrabold text-xl text-white mb-3 group-hover:text-brand-yellow transition-colors">
+                            Freios, Relação e Suspensão
+                        </h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Substituição de pastilhas, lonas, discos, kits de transmissão (corrente, coroa e pinhão) e manutenção completa de bengalas e amortecedores.
+                        </p>
+                    </div>
+                    <button onclick="selecionarServico('Freios, Relação e Suspensão')" 
+                            class="w-full inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-brand-yellow text-white hover:text-brand-dark border border-white/10 hover:border-brand-yellow font-display font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl transition-all">
+                        <span>Solicitar Orçamento</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Card 5: Elétrica e Injeção Eletrônica -->
+                <div class="group bg-brand-surface border border-white/10 hover:border-brand-yellow/50 rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-yellow/10 text-brand-yellow group-hover:bg-brand-yellow group-hover:text-brand-dark flex items-center justify-center text-2xl mb-6 transition-colors">
+                            <i class="fa-solid fa-car-battery"></i>
+                        </div>
+                        <h3 class="font-display font-extrabold text-xl text-white mb-3 group-hover:text-brand-yellow transition-colors">
+                            Elétrica e Injeção Eletrônica
+                        </h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Diagnóstico preciso de falhas, limpeza de bico injetor, troca de baterias, estator, chicote, iluminação LED e sistema de partida.
+                        </p>
+                    </div>
+                    <button onclick="selecionarServico('Elétrica e Injeção Eletrônica')" 
+                            class="w-full inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-brand-yellow text-white hover:text-brand-dark border border-white/10 hover:border-brand-yellow font-display font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl transition-all">
+                        <span>Solicitar Orçamento</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Card 6: Instalação de Peças e Acessórios -->
+                <div class="group bg-brand-surface border border-white/10 hover:border-brand-yellow/50 rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-yellow/10 text-brand-yellow group-hover:bg-brand-yellow group-hover:text-brand-dark flex items-center justify-center text-2xl mb-6 transition-colors">
+                            <i class="fa-solid fa-helmet-safety"></i>
+                        </div>
+                        <h3 class="font-display font-extrabold text-xl text-white mb-3 group-hover:text-brand-yellow transition-colors">
+                            Instalação de Peças e Acessórios
+                        </h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Instalação profissional de baús, suportes de celular, carregadores USB, protetores de carenagem, escapamentos e retrovisores esportivos.
+                        </p>
+                    </div>
+                    <button onclick="selecionarServico('Instalação de Peças e Acessórios')" 
+                            class="w-full inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-brand-yellow text-white hover:text-brand-dark border border-white/10 hover:border-brand-yellow font-display font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl transition-all">
+                        <span>Solicitar Orçamento</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. CATÁLOGO / DESTAQUES DE PEÇAS & ACESSÓRIOS
+    ====================================================================== -->
+    <section id="catalogo" class="py-20 lg:py-28 bg-brand-surface border-y border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Cabeçalho -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div class="space-y-3">
+                    <span class="text-brand-yellow font-display font-bold text-xs uppercase tracking-[0.2em]">Loja Completa</span>
+                    <h2 class="font-display font-black text-3xl sm:text-4xl text-white uppercase">
+                        Peças & <span class="text-brand-yellow">Acessórios</span>
+                    </h2>
+                    <p class="text-gray-400 text-sm sm:text-base max-w-xl">
+                        Trabalhamos com grande estoque a pronta entrega. Filtre por categoria e consulte a disponibilidade imediata para o modelo da sua moto.
+                    </p>
+                </div>
+
+                <!-- Filtros de Categoria -->
+                <div id="catalog-filters" class="flex flex-wrap gap-2">
+                    <button data-filter="todos" class="filter-btn active px-4 py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider bg-brand-yellow text-brand-dark transition-all">
+                        Todos
+                    </button>
+                    <button data-filter="pneus" class="filter-btn px-4 py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider bg-brand-dark text-gray-300 hover:text-white border border-white/10 transition-all">
+                        Pneus
+                    </button>
+                    <button data-filter="oleos" class="filter-btn px-4 py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider bg-brand-dark text-gray-300 hover:text-white border border-white/10 transition-all">
+                        Óleos & Fluidos
+                    </button>
+                    <button data-filter="pecas" class="filter-btn px-4 py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider bg-brand-dark text-gray-300 hover:text-white border border-white/10 transition-all">
+                        Peças de Reposição
+                    </button>
+                    <button data-filter="capacetes" class="filter-btn px-4 py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider bg-brand-dark text-gray-300 hover:text-white border border-white/10 transition-all">
+                        Capacetes
+                    </button>
+                    <button data-filter="acessorios" class="filter-btn px-4 py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider bg-brand-dark text-gray-300 hover:text-white border border-white/10 transition-all">
+                        Acessórios
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid de Produtos -->
+            <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Os cards serão renderizados dinamicamente via JavaScript para filtragem instantânea -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. DIFERENCIAIS DA ON MOTO PARTS
+    ====================================================================== -->
+    <section id="sobre" class="py-20 lg:py-24 bg-brand-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-brand-surface to-brand-card border border-white/10 rounded-3xl p-8 sm:p-12 lg:p-16 relative overflow-hidden">
+                <!-- Detalhe decorativo -->
+                <div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-brand-yellow/5 blur-3xl pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-5 space-y-5">
+                        <span class="inline-block px-3 py-1 rounded-full bg-brand-yellow/15 text-brand-yellow font-display font-bold text-xs uppercase tracking-wider">
+                            Por que escolher a ON?
+                        </span>
+                        <h2 class="font-display font-black text-3xl sm:text-4xl text-white uppercase leading-tight">
+                            Compromisso com quem vive sobre <span class="text-brand-yellow">duas rodas</span>.
+                        </h2>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Sabemos que sua moto é ferramenta de trabalho, meio de transporte diário ou sua maior paixão. Por isso, tratamos cada máquina com rigor técnico e total honestidade.
+                        </p>
+                        <div class="pt-2">
+                            <a href="https://instagram.com/onmotoparts" target="_blank" rel="noopener noreferrer" 
+                               class="inline-flex items-center gap-2 text-brand-yellow hover:text-white font-display font-bold text-sm uppercase tracking-wider transition-colors">
+                                <i class="fa-brands fa-instagram text-lg"></i>
+                                <span>Acompanhe nosso dia a dia no @onmotoparts</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Diferencial 1 -->
+                        <div class="bg-brand-dark/70 border border-white/10 rounded-2xl p-6 space-y-3">
+                            <div class="w-12 h-12 rounded-xl bg-brand-yellow/15 text-brand-yellow flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-user-gear"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-white">Atendimento Especializado</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">
+                                Equipe técnica treinada para diagnosticar o problema real da sua moto sem adivinhações.
+                            </p>
+                        </div>
+
+                        <!-- Diferencial 2 -->
+                        <div class="bg-brand-dark/70 border border-white/10 rounded-2xl p-6 space-y-3">
+                            <div class="w-12 h-12 rounded-xl bg-brand-yellow/15 text-brand-yellow flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-white">Peças de Alta Qualidade</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">
+                                Trabalhamos apenas com marcas reconhecidas e peças de procedência garantida para sua segurança.
+                            </p>
+                        </div>
+
+                        <!-- Diferencial 3 -->
+                        <div class="bg-brand-dark/70 border border-white/10 rounded-2xl p-6 space-y-3">
+                            <div class="w-12 h-12 rounded-xl bg-brand-yellow/15 text-brand-yellow flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-gauge-high"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-white">Agilidade no Serviço</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">
+                                Processos otimizados e peças a pronta entrega para você voltar a rodar o mais rápido possível.
+                            </p>
+                        </div>
+
+                        <!-- Diferencial 4 -->
+                        <div class="bg-brand-dark/70 border border-white/10 rounded-2xl p-6 space-y-3">
+                            <div class="w-12 h-12 rounded-xl bg-brand-yellow/15 text-brand-yellow flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-file-invoice-dollar"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-white">Transparência no Orçamento</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">
+                                Orçamento claro antes de qualquer execução, explicando cada peça e serviço necessário.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. CONTATO, HORÁRIOS E FORMULÁRIO DE ORÇAMENTO
+    ====================================================================== -->
+    <section id="contato" class="py-20 lg:py-28 bg-brand-surface border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-brand-yellow font-display font-bold text-xs uppercase tracking-[0.2em]">Fale Conosco</span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white uppercase">
+                    Orçamento & <span class="text-brand-yellow">Atendimento</span>
+                </h2>
+                <p class="text-gray-400 text-base">
+                    Preencha os dados abaixo para iniciar seu atendimento diretamente no WhatsApp ou confira nossos canais oficiais.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+                
+                <!-- Coluna Esquerda: Informações e Horários -->
+                <div class="lg:col-span-5 space-y-6">
+                    
+                    <!-- Card de Horário de Funcionamento -->
+                    <div class="bg-brand-dark border border-white/10 rounded-2xl p-6 sm:p-7 space-y-5">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-brand-yellow text-brand-dark flex items-center justify-center text-lg">
+                                    <i class="fa-regular fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-extrabold text-lg text-white">Horário de Funcionamento</h3>
+                                    <p class="text-xs text-gray-400">Atendimento na loja e oficina</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Status Dinâmico Detalhado -->
+                        <div id="contact-status-box" class="p-3.5 rounded-xl border flex items-center gap-3">
+                            <!-- Atualizado via JavaScript -->
+                        </div>
+
+                        <ul class="space-y-3 text-sm pt-1">
+                            <li class="flex items-center justify-between py-2 border-b border-white/5">
+                                <span class="text-gray-300 font-medium">Segunda a Sexta</span>
+                                <span class="font-display font-bold text-brand-yellow">08:00 às 18:00</span>
+                            </li>
+                            <li class="flex items-center justify-between py-2 border-b border-white/5">
+                                <span class="text-gray-400">Sábado</span>
+                                <span class="text-gray-500 font-semibold">Fechado</span>
+                            </li>
+                            <li class="flex items-center justify-between py-2">
+                                <span class="text-gray-400">Domingo e Feriados</span>
+                                <span class="text-gray-500 font-semibold">Fechado</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Card de Canais Diretos -->
+                    <div class="bg-brand-dark border border-white/10 rounded-2xl p-6 sm:p-7 space-y-4">
+                        <h3 class="font-display font-extrabold text-lg text-white">Canais Diretos</h3>
+                        
+                        <a href="https://wa.me/551126407396?text=Ol%C3%A1%2C%20ON%20Moto%20Parts!" target="_blank" rel="noopener noreferrer"
+                           class="flex items-center gap-4 p-4 rounded-xl bg-brand-surface hover:bg-white/5 border border-white/10 transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-[#25D366]/15 text-[#25D366] flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-400 uppercase font-bold tracking-wider">Telefone & WhatsApp</div>
+                                <div class="font-display font-extrabold text-lg text-white group-hover:text-brand-yellow transition-colors">(11) 2640-7396</div>
+                            </div>
+                        </a>
+
+                        <a href="https://instagram.com/onmotoparts" target="_blank" rel="noopener noreferrer"
+                           class="flex items-center gap-4 p-4 rounded-xl bg-brand-surface hover:bg-white/5 border border-white/10 transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-brand-yellow/15 text-brand-yellow flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fa-brands fa-instagram"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-400 uppercase font-bold tracking-wider">Instagram Oficial</div>
+                                <div class="font-display font-extrabold text-lg text-white group-hover:text-brand-yellow transition-colors">@onmotoparts</div>
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- Coluna Direita: Formulário de Agendamento / Orçamento via WhatsApp -->
+                <div class="lg:col-span-7">
+                    <div class="bg-brand-dark border border-white/10 rounded-2xl p-6 sm:p-10 shadow-xl">
+                        <div class="mb-6">
+                            <h3 class="font-display font-extrabold text-2xl text-white">Solicite seu Orçamento Rápido</h3>
+                            <p class="text-gray-400 text-sm mt-1">Ao enviar, você será redirecionado para o nosso WhatsApp com a mensagem pronta.</p>
+                        </div>
+
+                        <form id="whatsapp-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="nome" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">Seu Nome *</label>
+                                    <input type="text" id="nome" name="nome" required placeholder="Ex: Carlos Silva"
+                                           class="w-full bg-brand-surface border border-white/15 focus:border-brand-yellow rounded-xl px-4 py-3.5 text-white placeholder-gray-500 text-sm focus:outline-none transition-colors">
+                                </div>
+                                <div>
+                                    <label for="moto" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">Modelo / Ano da Moto *</label>
+                                    <input type="text" id="moto" name="moto" required placeholder="Ex: Honda CG 160 Titan 2022"
+                                           class="w-full bg-brand-surface border border-white/15 focus:border-brand-yellow rounded-xl px-4 py-3.5 text-white placeholder-gray-500 text-sm focus:outline-none transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="servico" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">Serviço ou Peça Desejada *</label>
+                                <select id="servico" name="servico" required
+                                        class="w-full bg-brand-surface border border-white/15 focus:border-brand-yellow rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none transition-colors">
+                                    <option value="Alinhamento de Pneus e Rodas">Alinhamento de Pneus e Rodas</option>
+                                    <option value="Troca de Óleo e Filtros">Troca de Óleo e Filtros</option>
+                                    <option value="Revisão Geral e Preventiva">Revisão Geral e Preventiva</option>
+                                    <option value="Freios, Relação e Suspensão">Freios, Relação e Suspensão</option>
+                                    <option value="Elétrica e Injeção Eletrônica">Elétrica e Injeção Eletrônica</option>
+                                    <option value="Instalação de Peças e Acessórios">Instalação de Peças e Acessórios</option>
+                                    <option value="Consulta de Peças / Acessórios">Consulta de Peças / Acessórios</option>
+                                    <option value="Outro Serviço">Outro Serviço</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="mensagem" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">Detalhes ou Observações (Opcional)</label>
+                                <textarea id="mensagem" name="mensagem" rows="3" placeholder="Conte-nos o que sua moto está precisando ou o melhor horário para você vir..."
+                                          class="w-full bg-brand-surface border border-white/15 focus:border-brand-yellow rounded-xl px-4 py-3.5 text-white placeholder-gray-500 text-sm focus:outline-none transition-colors"></textarea>
+                            </div>
+
+                            <button type="submit" 
+                                    class="w-full flex items-center justify-center gap-3 bg-brand-yellow hover:bg-brand-yellowHover text-brand-dark font-display font-extrabold text-sm uppercase tracking-wider py-4 px-6 rounded-xl transition-all gold-glow cursor-pointer">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Enviar Pedido pelo WhatsApp</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. RODAPÉ COMPLETO
+    ====================================================================== -->
+    <footer class="bg-brand-dark border-t border-white/10 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Coluna 1: Marca -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-full bg-brand-yellow flex flex-col items-center justify-center">
+                            <span class="font-display font-black text-brand-dark text-xs leading-none">ON</span>
+                            <span class="font-display font-extrabold text-brand-dark text-[6px] leading-none mt-0.5">MOTO</span>
+                            <span class="font-display font-extrabold text-brand-dark text-[6px] leading-none">PARTS</span>
+                        </div>
+                        <span class="font-display font-black text-lg text-white">
+                            ON <span class="text-brand-yellow">MOTO PARTS</span>
+                        </span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Oficina especializada, alinhamento de pneus, revisão preventiva, peças e acessórios para motocicletas.
+                    </p>
+                </div>
+
+                <!-- Coluna 2: Links Rápidos -->
+                <div>
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-4">Navegação</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="#inicio" class="hover:text-brand-yellow transition-colors">Início</a></li>
+                        <li><a href="#servicos" class="hover:text-brand-yellow transition-colors">Serviços Especializados</a></li>
+                        <li><a href="#catalogo" class="hover:text-brand-yellow transition-colors">Peças & Acessórios</a></li>
+                        <li><a href="#sobre" class="hover:text-brand-yellow transition-colors">Nossos Diferenciais</a></li>
+                        <li><a href="#contato" class="hover:text-brand-yellow transition-colors">Orçamento Online</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Principais Serviços -->
+                <div>
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-4">Serviços</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li>Alinhamento de Pneus</li>
+                        <li>Troca de Óleo e Filtros</li>
+                        <li>Revisão Geral e Preventiva</li>
+                        <li>Freios, Relação e Suspensão</li>
+                        <li>Elétrica e Injeção</li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 4: Contato e Horário -->
+                <div>
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-4">Atendimento</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-regular fa-clock text-brand-yellow mt-1"></i>
+                            <span>Seg a Sex: <strong class="text-white">08:00 às 18:00</strong></span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-brand-yellow"></i>
+                            <a href="https://wa.me/551126407396" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:text-brand-yellow transition-colors">(11) 2640-7396</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-brands fa-instagram text-brand-yellow"></i>
+                            <a href="https://instagram.com/onmotoparts" target="_blank" rel="noopener noreferrer" class="hover:text-brand-yellow transition-colors">@onmotoparts</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>&copy; <span id="current-year"></span> ON Moto Parts. Todos os direitos reservados.</p>
+                <p>Desenvolvido com foco em performance e segurança.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         BOTÃO FLUTUANTE DO WHATSAPP
+    ====================================================================== -->
+    <a href="https://wa.me/551126407396?text=Ol%C3%A1%2C%20ON%20Moto%20Parts!%20Gostaria%20de%20uma%20informa%C3%A7%C3%A3o." 
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Falar no WhatsApp"
+       class="fixed bottom-6 right-6 z-50 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center text-3xl shadow-2xl transition-transform hover:scale-110 whatsapp-pulse">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- =====================================================================
+         JAVASCRIPT: LÓGICA INTERATIVA, HORÁRIO EM TEMPO REAL E WHATSAPP
+    ====================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Atualiza o ano no rodapé
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // 2. Menu Mobile Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileIcon = document.getElementById('mobile-menu-icon');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    mobileIcon.classList.remove('fa-bars');
+                    mobileIcon.classList.add('fa-xmark');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    mobileIcon.classList.remove('fa-xmark');
+                    mobileIcon.classList.add('fa-bars');
+                }
+            }
+
+            mobileBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) toggleMenu();
+            }));
+
+            // 3. Indicador Dinâmico de Horário de Funcionamento
+            // Horário: Segunda (1) a Sexta (5), das 08:00 às 18:00
+            function atualizarStatusLoja() {
+                const agora = new Date();
+                const diaSemana = agora.getDay(); // 0 = Domingo, 1 = Segunda ... 6 = Sábado
+                const hora = agora.getHours();
+                const minutos = agora.getMinutes();
+                const horaDecimal = hora + (minutos / 60);
+
+                const estaAberto = (diaSemana >= 1 && diaSemana <= 5) && (horaDecimal >= 8 && horaDecimal < 18);
+
+                // Elementos DOM para atualizar
+                const headerBadge = document.getElementById('header-status-badge');
+                const mobileBadge = document.getElementById('mobile-status-badge');
+                const heroDot = document.getElementById('hero-status-dot');
+                const heroText = document.getElementById('hero-status-text');
+                const contactBox = document.getElementById('contact-status-box');
+
+                if (estaAberto) {
+                    headerBadge.innerHTML = `
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span class="text-emerald-400 font-semibold">Aberto agora</span>
+                    `;
+                    mobileBadge.innerHTML = `
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span class="text-emerald-400 font-bold">Aberto agora • Fecha às 18:00</span>
+                    `;
+                    heroDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+                    heroText.className = 'text-xs font-bold uppercase tracking-wider text-emerald-400';
+                    heroText.textContent = 'Aberto agora';
+
+                    contactBox.className = 'p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 flex items-center gap-3';
+                    contactBox.innerHTML = `
+                        <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                        <div class="text-xs">
+                            <span class="font-bold text-emerald-400 uppercase block">Loja Aberta no Momento</span>
+                            <span class="text-gray-300">Atendimento normal até às 18:00.</span>
+                        </div>
+                    `;
+                } else {
+                    headerBadge.innerHTML = `
+                        <span class="w-2 h-2 rounded-full bg-red-400"></span>
+                        <span class="text-gray-300">Fechado no momento</span>
+                    `;
+                    mobileBadge.innerHTML = `
+                        <span class="w-2 h-2 rounded-full bg-red-400"></span>
+                        <span class="text-gray-300">Fechado • Seg a Sex das 08h às 18h</span>
+                    `;
+                    heroDot.className = 'w-2.5 h-2.5 rounded-full bg-brand-yellow';
+                    heroText.className = 'text-xs font-bold uppercase tracking-wider text-brand-yellow';
+                    heroText.textContent = 'Fechado no momento';
+
+                    contactBox.className = 'p-3.5 rounded-xl border border-brand-yellow/30 bg-brand-yellow/10 flex items-center gap-3';
+                    contactBox.innerHTML = `
+                        <span class="w-3 h-3 rounded-full bg-brand-yellow shrink-0"></span>
+                        <div class="text-xs">
+                            <span class="font-bold text-brand-yellow uppercase block">Fechado no Momento</span>
+                            <span class="text-gray-300">Atendemos de Seg a Sex, das 08:00 às 18:00. Deixe sua mensagem no WhatsApp!</span>
+                        </div>
+                    `;
+                }
+            }
+
+            atualizarStatusLoja();
+            setInterval(atualizarStatusLoja, 60000); // Atualiza a cada minuto
+
+            // 4. Catálogo Interativo de Peças & Acessórios
+            const produtos = [
+                {
+                    nome: 'Pneus Dianteiros e Traseiros',
+                    categoria: 'pneus',
+                    categoriaLabel: 'Pneus',
+                    descricao: 'Diversas medidas para motos street, trail e scooter. Instalação e alinhamento na hora.',
+                    icone: 'fa-dharmachakra',
+                    destaque: 'Mais Procurado'
+                },
+                {
+                    nome: 'Óleos Lubrificantes 10W30 / 20W50',
+                    categoria: 'oleos',
+                    categoriaLabel: 'Óleos & Fluidos',
+                    descricao: 'Linha completa Motul, Mobil, Yamalube e Honda genuíno para máxima proteção do motor.',
+                    icone: 'fa-oil-can',
+                    destaque: null
+                },
+                {
+                    nome: 'Kit Relação Completo (Aço 1045)',
+                    categoria: 'pecas',
+                    categoriaLabel: 'Peças de Reposição',
+                    descricao: 'Coroa, pinhão e corrente com ou sem retentor de alta durabilidade para uso diário.',
+                    icone: 'fa-link',
+                    destaque: null
+                },
+                {
+                    nome: 'Capacetes Fechados e Articulados',
+                    categoria: 'capacetes',
+                    categoriaLabel: 'Capacetes',
+                    descricao: 'Modelos certificados pelo Inmetro com viseira cristal ou fumê, conforto e aerodinâmica.',
+                    icone: 'fa-helmet-safety',
+                    destaque: 'Novidade'
+                },
+                {
+                    nome: 'Pastilhas e Lonas de Freio',
+                    categoria: 'pecas',
+                    categoriaLabel: 'Peças de Reposição',
+                    descricao: 'Frenagem segura e precisa sem ruídos para sistemas a disco e tambor.',
+                    icone: 'fa-compact-disc',
+                    destaque: null
+                },
+                {
+                    nome: 'Baús e Suportes Reforçados',
+                    categoria: 'acessorios',
+                    categoriaLabel: 'Acessórios',
+                    descricao: 'Baús de 28L a 45L e bagageiros em aço maciço ideais para trabalho e viagens.',
+                    icone: 'fa-box-archive',
+                    destaque: null
+                },
+                {
+                    nome: 'Fluidos de Freio DOT 3 / DOT 4 & Aditivos',
+                    categoria: 'oleos',
+                    categoriaLabel: 'Óleos & Fluidos',
+                    descricao: 'Fluidos hidráulicos, desengripantes, graxa branca e lubrificantes de corrente.',
+                    icone: 'fa-bottle-droplet',
+                    destaque: null
+                },
+                {
+                    nome: 'Suporte Celular com Carregador USB',
+                    categoria: 'acessorios',
+                    categoriaLabel: 'Acessórios',
+                    descricao: 'Fixação segura no guidão ou retrovisor com resistência à chuva e carga rápida.',
+                    icone: 'fa-mobile-screen-button',
+                    destaque: null
+                }
+            ];
+
+            const catalogGrid = document.getElementById('catalog-grid');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+
+            function renderizarProdutos(filtro = 'todos') {
+                catalogGrid.innerHTML = '';
+                const filtrados = filtro === 'todos' 
+                    ? produtos 
+                    : produtos.filter(p => p.categoria === filtro);
+
+                filtrados.forEach(prod => {
+                    const mensagemWhats = encodeURIComponent(`Olá, ON Moto Parts! Gostaria de consultar a disponibilidade e valor de: *${prod.nome}*.`);
+                    const linkWhats = `https://wa.me/551126407396?text=${mensagemWhats}`;
+
+                    const badgeHtml = prod.destaque 
+                        ? `<span class="bg-brand-yellow text-brand-dark font-display font-extrabold text-[10px] uppercase px-2.5 py-0.5 rounded-full">${prod.destaque}</span>` 
+                        : '';
+
+                    const card = document.createElement('div');
+                    card.className = 'bg-brand-dark border border-white/10 hover:border-brand-yellow/50 rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1';
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="w-12 h-12 rounded-xl bg-brand-surface border border-white/10 text-brand-yellow flex items-center justify-center text-xl">
+                                    <i class="fa-solid ${prod.icone}"></i>
+                                </div>
+                                ${badgeHtml}
+                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-yellow block mb-1">${prod.categoriaLabel}</span>
+                            <h3 class="font-display font-bold text-lg text-white mb-2 leading-snug">${prod.nome}</h3>
+                            <p class="text-gray-400 text-xs leading-relaxed mb-6">${prod.descricao}</p>
+                        </div>
+                        <a href="${linkWhats}" target="_blank" rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-2 bg-brand-surface hover:bg-brand-yellow text-white hover:text-brand-dark border border-white/10 hover:border-brand-yellow font-display font-bold text-xs uppercase tracking-wider py-3 px-4 rounded-xl transition-all">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>Consultar Disponibilidade</span>
+                        </a>
+                    `;
+                    catalogGrid.appendChild(card);
+                });
+            }
+
+            // Inicializa catálogo completo
+            renderizarProdutos('todos');
+
+            // Eventos dos botões de filtro
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-brand-yellow', 'text-brand-dark');
+                        b.classList.add('bg-brand-dark', 'text-gray-300', 'border', 'border-white/10');
+                    });
+                    btn.classList.remove('bg-brand-dark', 'text-gray-300', 'border', 'border-white/10');
+                    btn.classList.add('bg-brand-yellow', 'text-brand-dark');
+
+                    renderizarProdutos(btn.dataset.filter);
+                });
+            });
+
+            // 5. Envio do Formulário para o WhatsApp (11) 2640-7396
+            const whatsappForm = document.getElementById('whatsapp-form');
+            whatsappForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nome = document.getElementById('nome').value.trim();
+                const moto = document.getElementById('moto').value.trim();
+                const servico = document.getElementById('servico').value;
+                const mensagem = document.getElementById('mensagem').value.trim();
+
+                let texto = `Olá, *ON Moto Parts*! Gostaria de solicitar um orçamento/agendamento:\n\n`;
+                texto += `*Nome:* ${nome}\n`;
+                texto += `*Moto:* ${moto}\n`;
+                texto += `*Serviço/Peça:* ${servico}\n`;
+                if (mensagem) {
+                    texto += `*Detalhes:* ${mensagem}\n`;
+                }
+
+                const url = `https://wa.me/551126407396?text=${encodeURIComponent(texto)}`;
+                window.open(url, '_blank', 'noopener,noreferrer');
+            });
+        });
+
+        // Função global para selecionar serviço direto dos cards e rolar até o formulário
+        function selecionarServico(nomeServico) {
+            const selectServico = document.getElementById('servico');
+            const contatoSection = document.getElementById('contato');
+            const inputNome = document.getElementById('nome');
+
+            if (selectServico) {
+                selectServico.value = nomeServico;
+            }
+            if (contatoSection) {
+                contatoSection.scrollIntoView({ behavior: 'smooth' });
+                setTimeout(() => {
+                    if (inputNome) inputNome.focus();
+                }, 600);
+            }
+        }
+    </script>
+</body>
+</html>
+```
